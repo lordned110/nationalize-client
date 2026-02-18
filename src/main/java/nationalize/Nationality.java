@@ -1,10 +1,10 @@
 package nationalize;
 
 import com.google.gson.annotations.SerializedName;
-
-import java.util.List;
 import org.apache.commons.lang3.builder.ReflectionToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
+
+import java.util.List;
 
 public class Nationality {
 
@@ -19,10 +19,6 @@ public class Nationality {
         this.name = name;
         this.countries = countries;
     }
-    @Override
-public String toString() {
-    return ReflectionToStringBuilder.toString(this, ToStringStyle.NO_CLASS_NAME_STYLE);
-}
 
     public long getCount() {
         return count;
@@ -46,6 +42,11 @@ public String toString() {
 
     public void setCountries(List<Country> countries) {
         this.countries = countries;
+    }
+
+    @Override
+    public String toString() {
+        return ReflectionToStringBuilder.toString(this, ToStringStyle.NO_CLASS_NAME_STYLE);
     }
 
     public static class Country {
@@ -73,10 +74,12 @@ public String toString() {
         public void setProbability(float probability) {
             this.probability = probability;
         }
+
         @Override
-public String toString() {
-    return ReflectionToStringBuilder.toString(this, ToStringStyle.NO_CLASS_NAME_STYLE);
-}
+        public String toString() {
+            return ReflectionToStringBuilder.toString(this, ToStringStyle.NO_CLASS_NAME_STYLE);
+        }
+
     }
 
 }
